@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Simple City Name List</title>
+</head>
+<body>
+  <h1>List of City Names</h1>
+   <input type="text" id="nameInput" placeholder="Enter a name">
+  <button onclick="addName()">Add</button>
+    <ul id="nameList">
+    <li>Sanfrancisco <button onclick="deleteName(this)">Delete</button></li>
+    <li>Dallas <button onclick="deleteName(this)">Delete</button></li>
+    <li>SantaClara <button onclick="deleteName(this)">Delete</button></li>
+    <li>San Antonio <button onclick="deleteName(this)">Delete</button></li>
+    <li>New York <button onclick="deleteName(this)">Delete</button></li>
+    </ul>
+    <script>
+        function deleteName(button) {
+      const li = button.parentElement;
+      li.remove();
+    }
+
+    function addName(button){
+      const input = document.getElementById("nameInput");
+      const name=input.value.trim();
+      if (name) {
+        const li = document.createElement("li");
+        li.innerHTML = `${name} <button onclick="deleteName(this)">Delete</button>`;
+        document.getElementById("nameList").appendChild(li);
+        input.value = ""; // clear input after adding
+      } else {
+        alert("Please enter a name.");
+      }
+    }
+ 
+    </script>
+</body>
+</html>
